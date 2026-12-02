@@ -67,3 +67,27 @@ When you change the version to newest one, the old version will no longer show.
 > We recommend using newer version of components when possible to ensure the
 > message processing stability. We fix and improve our components so they can
 > serve you well.
+
+## New version warning
+
+When a step uses a component version that is older than the newest version
+available to your workspace, the step keeps the version it was saved with and the
+platform shows a warning icon, a yellow triangle with an exclamation mark, in two
+places:
+
+*   **On the step in the flow graph** - to the right of the component icon.
+*   **On the Versions section of the step configuration** - next to the section
+    title. The icon shows while the section is collapsed and stays when you open it.
+
+Hover over the icon to read the notice: *A new version of this component is
+available*, followed by the name of the newest version.
+
+> **The warning does not change your flow.** The step keeps running the version it
+> was saved with until you choose another one.
+
+To move the step to the newest version, click **Edit Flow**, open the step's
+**Versions** section, select the newest version, click **Preview version** and
+then **Save version**. The warning icon is gone as soon as the step uses the
+newest version. The new version is saved to the flow's draft: publish the draft
+to run it. A step that uses the **Latest** label always runs the newest version,
+so it never shows the warning.
