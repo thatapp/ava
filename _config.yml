@@ -32,6 +32,11 @@ collections:
 plugins:
   - jekyll-redirect-from
 
+# Jekyll leaves out every dot-folder unless it is named here. .well-known/security.txt is the RFC 9116
+# security contact (task #651).
+include:
+  - .well-known
+
 exclude:
 
   - .jekyll-cache
