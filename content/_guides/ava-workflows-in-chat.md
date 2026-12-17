@@ -9,7 +9,7 @@ order: 7
 
 Use AVA from a chat to save a workflow in your workspace. You can inspect the draft in Hoist, change its mapping, test a sample and choose when it starts receiving events.
 
-**Pilot availability.** Your AVA sign-in must offer workflow permissions. If the permission screen offers only TurnStyle memory, stop at that screen and ask your AVA administrator whether workflow access is enabled. The customer endpoint is `https://mcp.thatapp.io/api/mcp`. [Open Hoist](https://hoist.thatapp.io)
+**Pilot availability.** Your AVA sign-in must offer workflow permissions. If the permission screen offers only TurnStyle memory, stop at that screen and ask your AVA administrator whether workflow access is enabled. The Model Context Protocol (MCP) endpoint for both chat applications is `https://mcp.thatapp.io/api/mcp`. [Open Hoist](https://hoist.thatapp.io)
 
 ## Connect your chat account
 
@@ -27,9 +27,18 @@ Use AVA from a chat to save a workflow in your workspace. You can inspect the dr
 
 ### Choose permissions and workspace
 
-Sign in on AVA’s authorization screen and review the requested permissions. **Read** covers workflows, installed components, connection references and run history. **Draft** permits creating or editing drafts. **Run** permits sample tests, publication, activation, stopping and eligible manual runs. A full authoring session needs all three grants. Your AVA workspace role can further limit the tools you see.
+Sign in to AVA and review what the chat application is requesting. Each OAuth permission (scope) determines which actions the application can request on your behalf.
 
-Ask “List my AVA workspaces with their organization and contract.” Choose your test workspace by name and ID. Use the same workspace when opening the draft or retrieving a run in another chat. If a step needs an external service, ask AVA to list connection references for that installed component. Follow the returned **Platform Connectors** link, connect the vendor in the selected workspace, then return to the saved draft and recheck its connection. Enter credentials on the connection form.
+| Permission | What it allows |
+|---|---|
+| Read (`mcp:workflows:read`) | Inspect workspaces, components, saved connection references, flows and execution history. |
+| Draft (`mcp:workflows:draft`) | Create and edit inactive drafts. |
+| Run (`mcp:workflows:run`) | Test a sample, publish, start or stop a flow and run an eligible polling flow on demand. |
+| Refresh (`offline_access`) | Let the application renew the connection. This adds no workflow actions. |
+
+To complete the example, grant Read, Draft and Run. Together they cover 20 workflow tools (13 read, 2 draft and 5 run). Your workspace role and chat application settings can limit the actions available to you.
+
+Ask “List my AVA workspaces with their organization and contract.” Choose the test workspace by name and include its numeric ID in your requests. Use that same ID when retrieving the run in a new conversation. If a step needs an external service, ask AVA to list connection references for that installed component. Follow the returned **Platform Connectors** link, connect the vendor in the selected workspace, then return to the saved draft and recheck its connection. Enter credentials on the connection form.
 
 AVA’s workflow tools read connection metadata and pass the saved reference to the selected installed-component revision. They do not inspect vendor secrets, certify the connector package or replace that component’s authentication, token refresh, configuration and mapping steps. Complete those steps through the component’s own forms and schemas. A connector remains a versioned installed plugin: if a revision introduces a defect, select the prior working revision in the flow or install a corrected revision. A stale or unavailable platform scanner database is not a reason to block installation.
 
@@ -41,8 +50,11 @@ Paste this after choosing a test workspace.
 
 1. Open **Flows** in the same workspace on Hoist and find **Quantity check**. Compare the flow ID, trigger and mapping with the chat. Ask for one edit, such as renaming the output to **doubledQuantity**, then read the saved draft again.
 2. Ask AVA to test the mapping step with the sample `{"quantity":7}`. Look for `{"doubledQuantity":14}` in the step output. Save the flow ID. A sample verifies the step. A new event verifies the published workflow.
-3. When the draft looks right, ask AVA to publish that specific version and start it. Check the published version and active status in Hoist. Save its webhook URL privately. Deliver `{"quantity":7}` from your own test sender. In **Executions**, open the resulting run and check the mapped step output. If the run shows message counts, open the step details, select **Results** and open the individual message to see its output. [Using executions](/guides/executions)
-4. Close the authoring chat. While the workflow is active, AVA receives new events and records executions. Open a fresh conversation, select AVA and ask “In workspace [ID], show the latest execution of flow [ID], its status, and the mapped output.” Match the run ID in Hoist. Ask AVA to stop that flow and check its inactive status. Flow versions, connection references and run history belong to the AVA workspace. [Managing flows](/guides/managing-flows)
+3. Ask AVA to publish the reviewed draft and show its version. Check in Hoist that **Quantity check** has that version and is still inactive.
+4. Ask AVA to start that flow by ID. Verify its active status in Hoist. Keep the webhook URL private and close the authoring chat.
+5. From your test sender, deliver `{"quantity":7}` to the webhook. In **Executions**, open the new run. If you see message counts, open the mapping step, select **Results** and open the individual message. Check that **doubledQuantity** is 14. [Using executions](/guides/executions)
+6. Open a fresh chat, select AVA and ask “In workspace [ID], show the latest execution of flow [ID], its version, run ID, status and mapped output.” Compare the workspace, flow, version, run ID and output with Hoist. Confirm the flow creator in the same workspace.
+7. Ask AVA to stop that flow by ID and verify it is inactive. Stopping leaves the saved workflow and its history in the workspace. The workflow tools in chat do not offer deletion. For a shared test workspace, give the test operator the flow ID for cleanup. [Managing flows](/guides/managing-flows)
 
 ## If a step is missing or fails
 
